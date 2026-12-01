@@ -69,4 +69,62 @@ enterpsi-arquitetura/
 │   ├── Factories/              # Padrão Factory Method
 │   ├── Database/               # Padrão Singleton (ConexaoBanco)
 │   ├── Dockerfile              # Build multi-stage para deploy em container
-│   └── Program.cs              # Injeção de dependência, CORS
+│   └── Program.cs              # Injeção de dependência, CORS e configuração de porta
+├── enterpsi-analytics/         # Microserviço auxiliar em Node.js / Express
+│   ├── index.js                # Rotas /health e /analisar-evolucao
+│   └── package.json
+└── enterpsi-web/               # Front-end desacoplado (HTML / CSS / JS)
+    ├── index.html
+    ├── style.css
+    └── app.js
+```
+
+---
+
+## Endpoints Principais da API
+
+### CRUD 1 — Pacientes
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/api/pacientes` | Lista todos os pacientes cadastrados |
+| `GET` | `/api/pacientes/{id}` | Busca um paciente específico pelo ID |
+| `POST` | `/api/pacientes` | Cadastra um novo paciente |
+| `PUT` | `/api/pacientes/{id}` | Atualiza a demanda clínica do paciente |
+| `DELETE` | `/api/pacientes/{id}` | Remove o paciente e suas sessões |
+
+### CRUD 2 — Sessões Clínicas
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/api/pacientes/{pacienteId}/sessoes` | Lista as sessões de um paciente |
+| `POST` | `/api/pacientes/{pacienteId}/sessoes` | Registra uma nova sessão |
+| `PUT` | `/api/pacientes/{pacienteId}/sessoes/{sessaoId}` | Atualiza as anotações clínicas de uma sessão |
+| `DELETE` | `/api/pacientes/{pacienteId}/sessoes/{sessaoId}` | Exclui uma sessão específica |
+
+### Integração com Microserviço
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/api/pacientes/{id}/resumo` | Aciona o microserviço `enterpsi-analytics` via `POST /analisar-evolucao` e retorna o resumo clínico |
+
+---
+
+## Execução Local
+
+1. **API Principal (porta 5000):**
+
+```bash
+cd enterpsi-api
+dotnet run
+```
+
+2. **Microserviço de Análise (porta 3001):**
+
+```bash
+cd enterpsi-analytics
+npm install
+npm start
+```
+
+3. **Front-end:** Em `enterpsi-web/app.js`, aponte `API_URL` para `http://localhost:5000/api` e abra `enterpsi-web/index.html` no navegador.
