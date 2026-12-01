@@ -1,5 +1,5 @@
 // Na Fase 5 (deploy na nuvem), basta substituir pela URL pública da API C#
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://enterpsi-api.onrender.com/api";
 
 let pacienteSelecionado = null;
 
