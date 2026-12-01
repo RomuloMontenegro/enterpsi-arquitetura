@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnterPsi — Gestão Clínica</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>EnterPsi</h1>
+      <p>Sistema de Gestão Clínica • Arquitetura Distribuída</p>
+    </div>
+    <span class="badge-arch">Front-end Desacoplado • API C# • Microserviço Node.js</span>
+  </header>
+
+  <main class="container">
+    <!-- Coluna Esquerda: CRUD 1 (Pacientes) -->
+    <section class="panel">
+      <h2>Pacientes</h2>
+
+      <form id="form-paciente" class="card form-box">
+        <h3>Novo Paciente</h3>
+        <input type="text" id="paciente-nome" placeholder="Nome do paciente" required />
+        <input type="text" id="paciente-responsavel" placeholder="Responsável (opcional — padrão: Próprio)" />
+        <textarea id="paciente-demanda" rows="2" placeholder="Demanda clínica" required></textarea>
+        <button type="submit" class="btn-primary">Cadastrar Paciente</button>
+      </form>
+
+      <div id="lista-pacientes" class="lista"></div>
+    </section>
+
+    <!-- Coluna Direita: Resumo (Microserviço) + CRUD 2 (Sessões) -->
+    <section class="panel">
+      <div id="estado-vazio" class="card empty-state">
+        <p>Selecione um paciente à esquerda para visualizar o prontuário, o resumo clínico e o histórico de sessões.</p>
+      </div>
+
+      <div id="area-prontuario" class="hidden">
+        <div class="prontuario-header">
+          <div>
+            <h2 id="titulo-paciente">Paciente</h2>
+            <p id="subtitulo-paciente" class="muted"></p>
+          </div>
+        </div>
+
+        <!-- Card preenchido pelo Microserviço Node.js -->
+        <div id="card-resumo" class="card resumo-card">
+          <div class="resumo-topo">
+            <h3>Resumo Clínico</h3>
+            <span id="resumo-origem" class="badge-micro">Microserviço</span>
+          </div>
+          <div id="resumo-conteudo" class="resumo-grid"></div>
+        </div>
+
+        <!-- Formulário CRUD 2 (Sessões) -->
+        <form id="form-sessao" class="card form-box">
+          <h3>Registrar Nova Sessão</h3>
+          <input type="date" id="sessao-data" />
+          <textarea id="sessao-anotacoes" rows="3" placeholder="Anotações clínicas da evolução..." required></textarea>
+          <button type="submit" class="btn-primary">Salvar Sessão</button>
+        </form>
+
+        <h3>Histórico de Sessões</h3>
+        <div id="lista-sessoes" class="lista"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
